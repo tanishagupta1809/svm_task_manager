@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVM Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📋 Task Manager</h1>
+                <p class="date-display" id="dateDisplay"></p>
+            </div>
+        </header>
+
+        <!-- Team Member Selector -->
+        <section class="member-selector">
+            <label for="teamMember">Select Team Member:</label>
+            <select id="teamMember" onchange="loadTasks()">
+                <option value="">-- Choose a team member --</option>
+            </select>
+        </section>
+
+        <!-- Quick Stats -->
+        <section class="quick-stats" id="quickStats" style="display: none;">
+            <div class="stat">
+                <span class="stat-label">Total Tasks</span>
+                <span class="stat-value" id="totalTasks">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Completed</span>
+                <span class="stat-value completed" id="completedTasks">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Pending</span>
+                <span class="stat-value pending" id="pendingTasks">0</span>
+            </div>
+        </section>
+
+        <!-- Loading Indicator -->
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Loading tasks...</p>
+        </div>
+
+        <!-- Tasks Container -->
+        <div class="tasks-container" id="tasksContainer" style="display: none;">
+            <!-- Recurring Tasks Section -->
+            <section class="tasks-section">
+                <h2 class="section-title">🔄 Recurring Tasks</h2>
+                <div class="tasks-list" id="recurringTasks">
+                    <p class="empty-state">No recurring tasks today</p>
+                </div>
+            </section>
+
+            <!-- One-time Tasks Section -->
+            <section class="tasks-section">
+                <h2 class="section-title">📌 One-Time Tasks</h2>
+                <div class="tasks-list" id="oneTTimeTasks">
+                    <p class="empty-state">No one-time tasks today</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Add Task Section -->
+        <section class="add-task-section" id="addTaskSection" style="display: none;">
+            <h3>➕ Add New Task</h3>
+            <form id="addTaskForm" onsubmit="addNewTask(event)">
+                <div class="form-group">
+                    <label for="taskName">Task Name *</label>
+                    <input type="text" id="taskName" required placeholder="Enter task name">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskType">Task Type *</label>
+                        <select id="taskType" required>
+                            <option value="">-- Select --</option>
+                            <option value="Daily">Daily</option>
+                            <option value="Weekly">Weekly</option>
+                            <option value="One-time">One-time</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskPriority">Priority</label>
+                        <select id="taskPriority">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="taskPlannedDate">Planned Date *</label>
+                    <input type="date" id="taskPlannedDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="taskNotes">Notes</label>
+                    <textarea id="taskNotes" placeholder="Add any notes..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Task</button>
+            </form>
+        </section>
+
+        <!-- Empty State -->
+        <div class="empty-container" id="emptyState">
+            <div class="empty-icon">📝</div>
+            <p>Select a team member to view their tasks for today</p>
+        </div>
+
+        <!-- Error Alert -->
+        <div class="alert alert-error" id="errorAlert" style="display: none;"></div>
+        <div class="alert alert-success" id="successAlert" style="display: none;"></div>
+    </div>
+
+    <!-- Task Detail Modal -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeTaskModal()">&times;</span>
+            <h2 id="modalTaskName"></h2>
+            <div class="modal-details">
+                <p><strong>Type:</strong> <span id="modalTaskType"></span></p>
+                <p><strong>Priority:</strong> <span id="modalTaskPriority"></span></p>
+                <p><strong>Planned Date:</strong> <span id="modalTaskPlannedDate"></span></p>
+                <p><strong>Notes:</strong> <span id="modalTaskNotes"></span></p>
+                <p id="aiSuggestion" style="display: none;"><strong>💡 AI Suggestion:</strong> <span id="aiSuggestionText"></span></p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeTaskModal()">Close</button>
+                <button class="btn btn-success" onclick="markTaskDone()" id="markDoneBtn">Mark as Done ✓</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>SVM Task Management System | AI-Powered Task Tracking</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
